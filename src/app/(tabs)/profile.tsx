@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Fragment } from 'react';
+import { useRouter } from 'expo-router';
+import { Fragment, type ComponentProps } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -11,7 +12,15 @@ const stats = [
   { label: '积分', value: '1,280' },
 ] as const;
 
-const menuItems = [
+type MenuItem = {
+  label: string;
+  icon: ComponentProps<typeof Ionicons>['name'];
+  color: string;
+  background: string;
+  route?: '/glass';
+};
+
+const menuItems: MenuItem[] = [
   {
     label: '账户与安全',
     icon: 'shield-checkmark',
@@ -31,14 +40,23 @@ const menuItems = [
     background: Colors.successSoft,
   },
   {
+    label: '玻璃效果预览',
+    icon: 'sparkles',
+    color: Colors.teal,
+    background: Colors.tealSoft,
+    route: '/glass',
+  },
+  {
     label: '关于我们',
     icon: 'information-circle',
     color: Colors.purple,
     background: Colors.purpleSoft,
   },
-] as const;
+];
 
 export default function ProfileScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -75,6 +93,11 @@ export default function ProfileScreen() {
               <Pressable
                 key={item.label}
                 style={[styles.menuRow, index > 0 && styles.menuRowBorder]}
+                onPress={() => {
+                  if (item.route) {
+                    router.push(item.route);
+                  }
+                }}
                 accessibilityRole="button">
                 <View style={[styles.menuIcon, { backgroundColor: item.background }]}>
                   <Ionicons name={item.icon} size={18} color={item.color} />

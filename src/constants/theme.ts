@@ -13,6 +13,8 @@ export const Colors = {
   danger: '#DC2626',
   purple: '#7C3AED',
   purpleSoft: '#F1EBFF',
+  teal: '#0F766E',
+  tealSoft: '#E7F6F3',
 } as const;
 
 export const Spacing = {
